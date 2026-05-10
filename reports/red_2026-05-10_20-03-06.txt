@@ -1,0 +1,51 @@
+================================================
+  REPORTE DE DIAGNÓSTICO DE RED — 2026-05-10_20-03-06
+================================================
+
+--- 1. INTERFACES DE RED ---
+1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
+    inet 127.0.0.1/8 scope host lo
+2: wlo2: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP group default qlen 1000
+    inet 192.168.0.104/24 brd 192.168.0.255 scope global dynamic noprefixroute wlo2
+3: tailscale0: <POINTOPOINT,MULTICAST,NOARP,UP,LOWER_UP> mtu 1280 qdisc fq_codel state UNKNOWN group default qlen 500
+    inet 100.92.242.36/32 scope global tailscale0
+
+--- 2. TABLA DE RUTAS ---
+default via 192.168.0.1 dev wlo2 proto dhcp src 192.168.0.104 metric 600 
+192.168.0.0/24 dev wlo2 proto kernel scope link src 192.168.0.104 metric 600 
+
+--- 3. CONFIGURACIÓN DNS ---
+
+nameserver 127.0.0.53
+options edns0 trust-ad
+search tail584108.ts.net
+
+--- 4. CONECTIVIDAD (PING) ---
+  [OK]   google.com — alcanzable (latencia avg: 66.915ms)
+  [OK]   8.8.8.8 — alcanzable (latencia avg: 19.002ms)
+  [OK]   github.com — alcanzable (latencia avg: 45.671ms)
+
+--- 5. RESOLUCIÓN DNS ---
+  [OK]   google.com → 142.251.128.78
+  [OK]   8.8.8.8 — es una IP, no requiere DNS
+  [OK]   github.com → 4.228.31.150
+
+--- 6. SERVICIOS HTTP ---
+  [OK]   https://google.com → HTTP 301
+  [OK]   https://github.com → HTTP 200
+
+--- 7. PUERTOS LOCALES EN ESCUCHA ---
+LISTEN 0      4096                     127.0.0.1:631        0.0.0.0:*          
+LISTEN 0      4096                 127.0.0.53%lo:53         0.0.0.0:*          
+LISTEN 0      4096                 100.92.242.36:59688      0.0.0.0:*          
+LISTEN 0      4096                    127.0.0.54:53         0.0.0.0:*          
+LISTEN 0      80                       127.0.0.1:3306       0.0.0.0:*          
+LISTEN 0      4096                         [::1]:631           [::]:*          
+LISTEN 0      4096   [fd7a:115c:a1e0::8301:f2a8]:39872         [::]:*          
+
+------------------------------------------------
+RESUMEN: 8 OK  |  0
+0 WARN  |  0
+0 FAIL
+Reporte guardado en: /home/saurio/devops-TP04/reports/red_2026-05-10_20-03-06.txt
+------------------------------------------------
